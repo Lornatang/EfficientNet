@@ -220,7 +220,7 @@ class BlockDecoder(object):
             expand_ratio=int(options['e']),
             id_skip=('noskip' not in block_string),
             se_ratio=float(options['se']) if 'se' in options else None,
-            stride=[int(options['s'][0])])
+            stride=int(options['s'][0]))
 
     @staticmethod
     def _encode_block_string(block):
@@ -228,7 +228,7 @@ class BlockDecoder(object):
         args = [
             'r%d' % block.num_repeat,
             'k%d' % block.kernel_size,
-            's%d%d' % (block.strides[0], block.strides[1]),
+            's%d%d' % (block.stride, block.stride),
             'e%s' % block.expand_ratio,
             'i%d' % block.input_filters,
             'o%d' % block.output_filters
